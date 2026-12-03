@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f1419" />
-  <title>Dashboard | CV</title>
+  <title>Digital | Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -187,9 +187,16 @@
     .admin-tabs {
       display: flex; flex-wrap: nowrap; gap: 0.35rem; margin-bottom: 1.3rem;
       border-bottom: 1px solid var(--border); padding-bottom: 0.65rem;
-      overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface);
     }
-    .admin-tabs::-webkit-scrollbar { display: none; }
+    .admin-tabs::-webkit-scrollbar { height: 8px; }
+    .admin-tabs::-webkit-scrollbar-track { background: var(--surface); border-radius: 8px; }
+    .admin-tabs::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
+    @media (max-width: 768px) {
+      .admin-tabs { scrollbar-width: none; }
+      .admin-tabs::-webkit-scrollbar { display: none; }
+    }
     .admin-tab {
       padding: 0.45rem 0.85rem; border-radius: 8px; background: transparent; border: 1px solid transparent;
       color: var(--text-muted); font-weight: 500; font-size: 0.82rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -524,13 +531,13 @@
     <div class="greeting-box">
       <div class="greeting-emoji" id="greetingEmoji">👋</div>
       <div class="greeting-hello" id="greetingHello">Hello!</div>
-      <div class="greeting-welcome" id="greetingWelcome">Welcome to the CV catalog!</div>
+      <div class="greeting-welcome" id="greetingWelcome">Welcome to the My Digital Profile!</div>
       <div class="greeting-bar"><div class="greeting-bar-fill"></div></div>
     </div>
   </div>
 
   <div class="topbar">
-    <div class="topbar-brand">Dashboard — CV</div>
+    <div class="topbar-brand">Digital Profile</div>
     <div class="topbar-actions">
       <button class="btn btn-outline btn-sm" id="btnPrint" onclick="printCV()" title="Print / Save as A4 PDF">📄 <span class="btn-text">PDF</span></button>
       <button class="btn btn-outline btn-sm" id="btnCard" onclick="downloadVisitingCard()" title="Download Visiting Card (JPG)">🪪 <span class="btn-text">Card</span></button>
@@ -545,9 +552,9 @@
     <div class="cv-grid">
       <aside class="sidebar">
         <img id="pub-photo" src="profile.png" alt="Profile" class="profile-pic"
-             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Digital+Profile&background=3b82f6&color=fff&size=200'">
-        <div class="sidebar-name" id="pub-name">  PROFESSIONALS  </div>
-        <div class="sidebar-role" id="pub-role">  BACKGROUND   </div>
+             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=CV&background=3b82f6&color=fff&size=200'">
+        <div class="sidebar-name" id="pub-name"></div>
+        <div class="sidebar-role" id="pub-role"></div>
         <div class="section-title">Contact</div>
         <ul class="contact-list" id="pub-contact"></ul>
         <div class="section-title">Personal Details</div>
@@ -622,7 +629,7 @@
         <div class="form-group"><label>Full Display Name</label><input type="text" id="edit-name"></div>
         <div class="form-group"><label>Short Name / Role line</label><input type="text" id="edit-role"></div>
       </div>
-      <div class="form-group"><label>Job Title / Position</label><input type="text" id="edit-jobtitle" placeholder="e.g. Network System Administrator"></div>
+      <div class="form-group"><label>Job Title / Position</label><input type="text" id="edit-jobtitle" placeholder="e.g. Job title"></div>
       <div class="form-group"><label>Full Legal Name</label><input type="text" id="edit-fullname"></div>
       <div class="form-row">
         <div class="form-group"><label>Date of Birth</label><input type="text" id="edit-dob"></div>
@@ -776,7 +783,7 @@
       </div>
       <div class="form-group">
         <label>Organization / Company name on card</label>
-        <input type="text" id="vcard-org" placeholder="e.g. Sintech Engineering">
+        <input type="text" id="vcard-org" placeholder="e.g. Organization name">
       </div>
       <button class="btn btn-primary btn-sm" style="margin-top:0.5rem;" onclick="downloadVisitingCard()">🪪 Generate & Download Card</button>
     </div>
@@ -914,7 +921,7 @@
     const DEFAULT_AUTH = {
       username: "admin",
       password: "admin123",
-      email: "bvdyashodha@gmail.com"
+      email: ""
     };
     let auth = null;
     let pendingVerifyCode = null;
@@ -928,68 +935,41 @@
         auth = Object.assign({}, DEFAULT_AUTH);
         saveAuth();
       }
-      if (!auth.email) auth.email = DEFAULT_AUTH.email;
+      if (!auth.email) auth.email = "";
     }
     function saveAuth() {
       localStorage.setItem("cv_auth", JSON.stringify(auth));
     }
 
     const defaultData = {
-      name: "Yashodha Jayawardane",
-      role: "B.V.D.L.Y.N. Jayawardane",
-      jobTitle: "Network System Administrator",
-      fullname: "Bellana Vithanage Don Lahiru Yashodha Niroshan Jayawardana",
-      dob: "October 27, 1992",
-      gender: "Male",
-      civil: "Single",
-      nationality: "Sri Lankan",
-      religion: "Buddhist",
-      nic: "923010416V",
-      address: "275, \"Jayawasa\", Bellana\\nPostal code 12224\\nMatugama",
-      phone: "071 28 39 185",
-      email: "yashodha9000@gmail.com",
-      linkedin: "https://www.linkedin.com/in/yashodha-jayawardana/",
-      location: "Matugama, Sri Lanka",
+      name: "",
+      role: "",
+      jobTitle: "",
+      fullname: "",
+      dob: "",
+      gender: "",
+      civil: "",
+      nationality: "",
+      religion: "",
+      nic: "",
+      address: "",
+      phone: "",
+      email: "",
+      linkedin: "",
+      location: "",
       photo: "",
       theme: "ocean",
       logo: "",
       vcard: { showPhoto: true, showLogo: false, name: "", jobTitle: "", org: "" },
-      objective: "I'm hoping to be an active and a hardworking asset for the organization that I represent, with new ideas, skills and performances that would benefit the team to which I belong to. I believe in contributing with the best of my skills to the betterment of my organization and help achieve its goals successfully.",
-      certify: "I certify that the information given in this application is true and correct. Also, I am aware that submission of any incorrect information will lead me to be disqualified for the post immediately.\\n\\nB.V.D.L.Y.N. Jayawardana  •  1st September, 2019",
-      experience: [
-        { title: "Network System Administrator", org: "Sintech Engineering (Pvt) Ltd – Nugegoda", date: "Sep 2018 – Jul 2019", desc: "" },
-        { title: "Trainee Network Engineer (Internship)", org: "Sintech Engineering (Pvt) Ltd – Nugegoda", date: "Nov 2016 – Apr 2017", desc: "Basic training of BOQ, Network Designing (DATA, Telephone, IPTV & CCTV Systems) & team works." }
-      ],
-      education: [
-        { title: "B.Sc. (Special) in Computing & Information Systems", org: "Sabaragamuwa University of Sri Lanka – 2012/2013 Batch", date: "", desc: "Including Software Engineering, HRM, Business Process Management, Networking Technologies, Computing Systems." },
-        { title: "GCE Advanced Level – Physical Stream", org: "C.W.W. Kannangara Central College – Matugama", date: "2011", desc: "Passed with C' Pass and 2 S' Passes." },
-        { title: "GCE Ordinary Level", org: "C.W.W. Kannangara Central College – Matugama", date: "2008", desc: "Passed with A' Pass, 4 B' Passes and 4 C' Passes." }
-      ],
-      skills: [
-        { name: "Computer Hardware", level: 90 },
-        { name: "Computer Software", level: 90 },
-        { name: "Network Systems", level: 85 },
-        { name: "CCTV System", level: 80 },
-        { name: "MySQL", level: 80 },
-        { name: "Java Development", level: 70 },
-        { name: "Android Development", level: 70 }
-      ],
-      relatedSkills: "Building Network System Administration, ELV Site Supervisor, DATA / Telephone System, CCTV Termination & Administration, Wi-Fi System Administration & Termination, Router Configuration, IPTV System, Email Server (POP3 & IMAP – Outlook), NAS File Server Administration, AutoCAD, Putty, IP Scanner, Open DNS, MS Office, NetBeans, Android Studio, MySQL, Photoshop",
-      projects: [
-        { title: "Impact of Mobile Technology in Sri Lankan Tourism", desc: "Technology: Android Studio, Google Forms, SPSS 23 Analytical Tool, Google API\\nProduction: Map Android Mobile App", link: "", images: [] },
-        { title: "Short Quiz Android Mobile Application (Team Work)", desc: "Technology: SQLite Database, Android 7.1, Android Studio 3.1, Ubuntu PC", link: "", images: [] },
-        { title: "Blood Bank Management System – Java Application", desc: "Technology: NetBeans, MySQL, JDK, Java Libraries, Windows PC", link: "", images: [] }
-      ],
-      volunteer: [
-        "School Senior Prefect (2008 – 2011)",
-        "Vice President and Editor of the Media Unit of school",
-        "Played for the school Football team",
-        "Member of Leo Club of Matugama (Leo District 306-A2 Sri Lanka)"
-      ],
-      references: [
-        { name: "Mr. Asanka Amarasinghe", role: "Network Engineer – Douglas & Sons (Pvt) Ltd", contact: "290/25, Sri Sangaraja Mawatha, Colombo 10\\nTel: 011-5608400  |  Mobile: 070-3867323" },
-        { name: "Mr. Dilan Madushanka", role: "Engineer – Technology, Virtusa (Pvt) Ltd", contact: "752, Dr Danister De Silva Mawatha, Colombo 9, Sri Lanka\\nEmail: dilanmax93@gmail.com  |  Mobile: 071-9913797" }
-      ]
+      objective: "",
+      certify: "",
+      experience: [],
+      education: [],
+      skills: [],
+      relatedSkills: "",
+      projects: [],
+      volunteer: [],
+      references: []
     };
 
     let data = null;
@@ -1681,11 +1661,11 @@
       else if (hour >= 17 && hour < 21) { hello = "Good Evening!"; emoji = "🌆"; }
       else { hello = "Hello!"; emoji = "🌙"; }
 
-      const name = (data && data.name) ? data.name : "Yashodha Jayawardane";
+      const name = (data && data.name) ? data.name : "";
       document.getElementById("greetingEmoji").textContent = emoji;
       document.getElementById("greetingHello").textContent = hello;
       document.getElementById("greetingWelcome").innerHTML =
-        "Welcome to <strong>" + name + "</strong>'s CV catalog!";
+        name ? ("Welcome to <strong>" + name.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])) + "</strong>'s Digital Profile!") : "Welcome to the My Digital Profile!";
 
       const overlay = document.getElementById("greetingOverlay");
       overlay.classList.add("show");
@@ -1787,8 +1767,8 @@
       ctx.fill();
 
       const vc = data.vcard || {};
-      const name = (vc.name || data.name || "Yashodha Jayawardane");
-      const jobTitle = (vc.jobTitle || data.jobTitle || data.role || "Network System Administrator");
+      const name = (vc.name || data.name || "Your Name");
+      const jobTitle = (vc.jobTitle || data.jobTitle || data.role || "");
       const org = vc.org || "";
       const phone = data.phone || "";
       const email = data.email || "";
@@ -1951,6 +1931,12 @@
     loadData();
     applyTheme("ocean"); // public always starts on default
     renderPublicCV();
+    (function () {
+      const tabs = document.querySelector(".admin-tabs");
+      if (tabs) tabs.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { tabs.scrollLeft += e.deltaY; e.preventDefault(); }
+      }, { passive: false });
+    })();
     if (localStorage.getItem("cv_admin") === "true") showAdmin();
     // Show greeting once per session
     if (!sessionStorage.getItem("cv_greeted")) {
