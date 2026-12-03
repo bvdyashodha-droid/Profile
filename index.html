@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f1419" />
+  <title>Digital | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface2: #243044;
+      --border: #2d3a4f;
+      --text: #e8edf5;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 8px 30px rgba(0,0,0,0.35);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 20, 25, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+    .topbar-brand { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; gap: 0.45rem; align-items: center; flex-shrink: 0; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.5rem 0.9rem; border-radius: 8px; font-weight: 600; font-size: 0.82rem;
+      cursor: pointer; border: none; transition: all 0.2s; text-decoration: none; color: inherit;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-sm { padding: 0.38rem 0.7rem; font-size: 0.78rem; }
+    .btn-icon { padding: 0.4rem 0.55rem; }
+
+    /* Public CV */
+    #public-cv { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
+    .cv-grid { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; }
+    @media (max-width: 768px) {
+      .cv-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static !important; }
+      .topbar-brand { font-size: 0.85rem; max-width: 140px; }
+      .btn span.btn-text { display: none; }
+    }
+
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; height: fit-content; position: sticky; top: 64px;
+    }
+    .profile-pic {
+      width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+      border: 4px solid var(--accent); box-shadow: 0 0 0 5px rgba(59,130,246,0.12);
+      margin: 0 auto 1.1rem; display: block; background: var(--surface2);
+    }
+    .sidebar-name { text-align: center; font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.15rem; }
+    .sidebar-role { text-align: center; color: var(--accent); font-size: 0.88rem; margin-bottom: 1.3rem; }
+    .section-title {
+      font-family: 'Poppins', sans-serif; font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 1px; color: var(--accent);
+      margin-bottom: 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border);
+    }
+    .contact-list, .personal-list { list-style: none; margin-bottom: 1.4rem; }
+    .contact-list li, .personal-list li { font-size: 0.85rem; margin-bottom: 0.45rem; color: var(--text-muted); line-height: 1.45; word-break: break-word; }
+    .contact-list a { color: var(--text-muted); text-decoration: none; }
+    .contact-list a:hover { color: var(--accent); }
+    .personal-list strong { color: var(--text); min-width: 90px; display: inline-block; }
+
+    .skill-item { margin-bottom: 0.75rem; }
+    .skill-item .label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.25rem; }
+    .skill-bar { height: 6px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+    .skill-bar .fill { height: 100%; background: linear-gradient(90deg, var(--accent), #60a5fa); border-radius: 4px; }
+
+    .main-content section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem 1.4rem; margin-bottom: 1.2rem;
+    }
+    .main-content h2 { font-family: 'Poppins', sans-serif; font-size: 1.05rem; color: var(--accent); margin-bottom: 0.9rem; }
+    .exp-item, .edu-item, .project-item { margin-bottom: 1.15rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child, .edu-item:last-child, .project-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .item-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.25rem; }
+    .item-title { font-weight: 600; font-size: 0.98rem; }
+    .item-org { color: var(--text-muted); font-size: 0.88rem; }
+    .item-date { font-size: 0.78rem; color: var(--accent); background: rgba(59,130,246,0.12); padding: 0.15rem 0.5rem; border-radius: 20px; white-space: nowrap; }
+    .item-desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.3rem; }
+    .item-link { display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.45rem; font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+    .item-link:hover { text-decoration: underline; }
+
+    .project-gallery {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem;
+    }
+    .project-gallery img {
+      width: 90px; height: 70px; object-fit: cover; border-radius: 6px;
+      border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s;
+    }
+    .project-gallery img:hover { transform: scale(1.05); }
+
+    .related-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { background: var(--surface2); color: var(--text); font-size: 0.76rem; padding: 0.25rem 0.6rem; border-radius: 20px; border: 1px solid var(--border); }
+
+    .ref-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1.05rem; margin-bottom: 0.7rem; }
+    .ref-card:last-child { margin-bottom: 0; }
+    .ref-name { font-weight: 600; margin-bottom: 0.1rem; }
+    .ref-role { font-size: 0.86rem; color: var(--text-muted); }
+    .ref-contact { font-size: 0.83rem; margin-top: 0.3rem; color: var(--text-muted); }
+
+    .volunteer-list { list-style: none; }
+    .volunteer-list li { position: relative; padding-left: 1.1rem; margin-bottom: 0.45rem; font-size: 0.9rem; color: var(--text-muted); }
+    .volunteer-list li::before { content: "▹"; position: absolute; left: 0; color: var(--accent); }
+
+    .certify { font-size: 0.82rem; color: var(--text-muted); font-style: italic; margin-top: 0.4rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+    footer { text-align: center; padding: 1.25rem; color: var(--text-muted); font-size: 0.78rem; border-top: 1px solid var(--border); margin-top: 1.25rem; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 3000;
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 95%; max-height: 90vh; border-radius: 8px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 1rem; right: 1rem; background: var(--surface);
+      border: none; color: white; width: 40px; height: 40px; border-radius: 50%;
+      font-size: 1.4rem; cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 0.75rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem; width: 100%; max-width: 400px; box-shadow: var(--shadow);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal.wide { max-width: 680px; }
+    .modal h2 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; margin-bottom: 0.25rem; }
+    .modal > p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.1rem; }
+    .form-group { margin-bottom: 0.9rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 500; margin-bottom: 0.25rem; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 0.65rem 0.85rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); font-size: 0.9rem; outline: none; font-family: inherit;
+    }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .error-msg { color: var(--danger); font-size: 0.82rem; margin-top: 0.5rem; display: none; }
+    .modal-actions { display: flex; gap: 0.6rem; margin-top: 1.2rem; flex-wrap: wrap; }
+    .modal-actions .btn { flex: 1; justify-content: center; min-width: 90px; }
+
+    /* Admin */
+    #admin-panel { display: none; max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3.5rem; }
+    #admin-panel.visible { display: block; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.4rem; }
+    .admin-header h1 { font-family: 'Poppins', sans-serif; font-size: 1.35rem; }
+    .admin-tabs {
+      display: flex; flex-wrap: nowrap; gap: 0.35rem; margin-bottom: 1.3rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.65rem;
+      overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface);
+    }
+    .admin-tabs::-webkit-scrollbar { height: 8px; }
+    .admin-tabs::-webkit-scrollbar-track { background: var(--surface); border-radius: 8px; }
+    .admin-tabs::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 8px; }
+    @media (max-width: 768px) {
+      .admin-tabs { scrollbar-width: none; }
+      .admin-tabs::-webkit-scrollbar { display: none; }
+    }
+    .admin-tab {
+      padding: 0.45rem 0.85rem; border-radius: 8px; background: transparent; border: 1px solid transparent;
+      color: var(--text-muted); font-weight: 500; font-size: 0.82rem; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .admin-tab:hover { color: var(--text); background: var(--surface); }
+    .admin-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .admin-section { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+    .admin-section.active { display: block; }
+    .admin-section h3 { font-family: 'Poppins', sans-serif; font-size: 1.05rem; margin-bottom: 1rem; color: var(--accent); }
+
+    .list-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem;
+      margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+    }
+    .list-item-content { flex: 1; min-width: 0; }
+    .list-item-title { font-weight: 600; margin-bottom: 0.15rem; word-break: break-word; }
+    .list-item-meta { font-size: 0.82rem; color: var(--text-muted); }
+    .list-item-actions { display: flex; gap: 0.35rem; flex-shrink: 0; }
+    .empty-state { text-align: center; padding: 1.75rem; color: var(--text-muted); font-size: 0.92rem; }
+
+    .photo-upload-area {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem;
+    }
+    .photo-preview {
+      width: 90px; height: 90px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--accent); background: var(--bg);
+    }
+    .upload-btn-wrap { position: relative; }
+    .upload-btn-wrap input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    .gallery-preview {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem;
+    }
+    .gallery-preview .g-item {
+      position: relative; width: 80px; height: 60px;
+    }
+    .gallery-preview .g-item img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 6px; border: 1px solid var(--border);
+    }
+    .gallery-preview .g-item .g-remove {
+      position: absolute; top: -6px; right: -6px; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--danger); color: white; border: none;
+      font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .toast {
+      position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--success); color: white; padding: 0.8rem 1.2rem; border-radius: 8px;
+      font-weight: 500; font-size: 0.88rem; box-shadow: var(--shadow); z-index: 2000;
+      opacity: 0; transition: all 0.3s; max-width: 90%; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { background: var(--danger); }
+
+    /* Animated robot travelling along the bottom of the screen */
+    .robot-track {
+      position: fixed; left: 0; right: 0; bottom: 5px; height: 58px;
+      z-index: 90; pointer-events: none; overflow: hidden;
+    }
+    .walking-robot {
+      position: absolute; left: 0; bottom: 0; width: 48px; height: 52px;
+      animation: robotTravel 18s linear infinite;
+      filter: drop-shadow(0 4px 7px rgba(0,0,0,.35));
+    }
+    .robot-body {
+      position: absolute; left: 8px; top: 14px; width: 32px; height: 29px;
+      border: 2px solid #263f68; border-radius: 9px 9px 8px 8px;
+      background: linear-gradient(145deg, #344f7c, #101d36 78%);
+      box-shadow: inset 0 2px 4px rgba(160,190,235,.18), 0 2px 5px rgba(0,0,0,.25);
+    }
+    .robot-head {
+      position: absolute; left: 5px; top: 0; width: 38px; height: 27px;
+      border: 2px solid #314b75; border-radius: 10px;
+      background: linear-gradient(145deg,#405d8b,#14233f 82%);
+      box-shadow: inset 0 2px 4px rgba(180,205,245,.2);
+    }
+    .robot-head::before {
+      content: ''; position: absolute; width: 4px; height: 8px; left: 15px; top: -10px;
+      border-radius: 4px; background: #19365f;
+    }
+    .robot-head::after {
+      content: ''; position: absolute; width: 7px; height: 7px; left: 13px; top: -6px;
+      border-radius: 50%; background: #6ea8ff; box-shadow: 0 0 8px #4b8fff;
+    }
+    .robot-eyes { position: absolute; top: 8px; left: 8px; width: 5px; height: 5px; border-radius: 50%; background: #b9dcff; box-shadow: 14px 0 #b9dcff; }
+    .robot-mouth { position: absolute; left: 15px; top: 18px; width: 7px; height: 3px; border-bottom: 2px solid #b9dcff; border-radius: 50%; }
+    .robot-arm { position: absolute; top: 20px; width: 7px; height: 18px; border-radius: 5px; background: linear-gradient(90deg,#243e68,#101d36); border: 1px solid #314b75; transform-origin: top center; }
+    .robot-arm.left { left: 1px; animation: robotWave .55s ease-in-out infinite alternate; }
+    .robot-arm.right { right: 1px; animation: robotWave .55s ease-in-out infinite alternate-reverse; }
+    .robot-leg { position: absolute; top: 40px; width: 7px; height: 11px; border-radius: 4px; background: linear-gradient(90deg,#243e68,#101d36); border: 1px solid #314b75; transform-origin: top center; }
+    .robot-leg.left { left: 15px; animation: robotWalk .35s ease-in-out infinite alternate; }
+    .robot-leg.right { right: 15px; animation: robotWalk .35s ease-in-out infinite alternate-reverse; }
+    @keyframes robotTravel {
+      from { transform: translateX(-60px); }
+      to { transform: translateX(calc(100vw + 60px)); }
+    }
+    @keyframes robotWalk { from { transform: rotate(24deg); } to { transform: rotate(-24deg); } }
+    @keyframes robotWave { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      .walking-robot, .robot-arm, .robot-leg { animation: none !important; }
+    }
+
+    /* ===== Animated IT background (hidden in print/PDF) ===== */
+    .bg-anim { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg-item {
+      position: absolute; bottom: -90px; color: var(--accent); opacity: 0;
+      animation: bgFloat var(--dur, 30s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    .bg-item svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes bgFloat {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      8%   { opacity: var(--op, .16); }
+      92%  { opacity: var(--op, .16); }
+      100% { transform: translate(var(--dx, 40px), -115vh) rotate(var(--rot, 40deg)); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-item { animation: none; bottom: auto; top: var(--top, 50%); opacity: .08; }
+    }
+    #public-cv, #admin-panel { position: relative; z-index: 1; }
+    .sidebar, .main-content section, .admin-section {
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+    }
+    .vis-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.7rem 0.9rem; margin-bottom: 0.5rem; cursor: pointer; font-size: 0.92rem;
+    }
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .switch .slider { position: absolute; inset: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: 24px; transition: .2s; }
+    .switch .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: .2s; }
+    .switch input:checked + .slider { background: var(--accent); border-color: var(--accent); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    /* ========== PRINT / A4 PDF ========== */
+
+
+    /* Themes (admin only — public CV always uses default ocean look; PDF ignores themes) */
+    body.theme-ocean {
+      --bg: #0f1419; --surface: #1a2332; --surface2: #243044; --border: #2d3a4f;
+      --text: #e8edf5; --text-muted: #94a3b8; --accent: #3b82f6; --accent-hover: #2563eb;
+    }
+    body.theme-forest {
+      --bg: #0c1410; --surface: #15241c; --surface2: #1e3328; --border: #2a4536;
+      --text: #e6f2ea; --text-muted: #8fad9c; --accent: #22c55e; --accent-hover: #16a34a;
+    }
+    body.theme-sunset {
+      --bg: #140f0c; --surface: #241a15; --surface2: #33241c; --border: #4a3428;
+      --text: #f5ebe4; --text-muted: #c4a890; --accent: #f59e0b; --accent-hover: #d97706;
+    }
+    body.theme-purple {
+      --bg: #100e18; --surface: #1c1830; --surface2: #2a2444; --border: #3d3560;
+      --text: #efeaf8; --text-muted: #a99bc8; --accent: #a855f7; --accent-hover: #9333ea;
+    }
+    body.theme-light {
+      --bg: #f1f5f9; --surface: #ffffff; --surface2: #e2e8f0; --border: #cbd5e1;
+      --text: #0f172a; --text-muted: #64748b; --accent: #2563eb; --accent-hover: #1d4ed8;
+    }
+    /* New modern animated themes */
+    body.theme-cyber {
+      --bg: #0a0e17; --surface: #111827; --surface2: #1f2937; --border: #374151;
+      --text: #e0f2fe; --text-muted: #7dd3fc; --accent: #06b6d4; --accent-hover: #0891b2;
+    }
+    body.theme-cyber .skill-bar .fill,
+    body.theme-cyber .btn-primary {
+      background: linear-gradient(90deg, #06b6d4, #a855f7, #06b6d4);
+      background-size: 200% 100%;
+      animation: cyberGlow 3s linear infinite;
+    }
+    @keyframes cyberGlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    body.theme-aurora {
+      --bg: #0b1120; --surface: #132033; --surface2: #1e3a5f; --border: #334155;
+      --text: #ecfdf5; --text-muted: #6ee7b7; --accent: #34d399; --accent-hover: #10b981;
+    }
+    body.theme-aurora .sidebar,
+    body.theme-aurora .main-content section,
+    body.theme-aurora .admin-section {
+      background: linear-gradient(135deg, #132033 0%, #1a2e4a 50%, #132033 100%);
+      background-size: 200% 200%;
+      animation: auroraShift 12s ease infinite;
+    }
+    @keyframes auroraShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    body.theme-rose {
+      --bg: #1a0f14; --surface: #2a1520; --surface2: #3d1f2e; --border: #5c2a40;
+      --text: #fdf2f8; --text-muted: #f9a8d4; --accent: #ec4899; --accent-hover: #db2777;
+    }
+    body.theme-rose .profile-pic,
+    body.theme-rose .btn-primary {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.35);
+      transition: box-shadow 0.4s ease;
+    }
+    body.theme-rose .profile-pic:hover {
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.55);
+    }
+    body.theme-slate {
+      --bg: #0f172a; --surface: #1e293b; --surface2: #334155; --border: #475569;
+      --text: #f1f5f9; --text-muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9;
+    }
+    body.theme-slate .skill-bar .fill {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      animation: slatePulse 2.5s ease-in-out infinite;
+    }
+    @keyframes slatePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+    body.theme-light .topbar { background: rgba(255,255,255,0.92); }
+    body.theme-light .skill-bar { background: #e2e8f0; }
+    body.theme-light .ref-card { background: #f8fafc; }
+    body.theme-light .list-item { background: #f8fafc; }
+    body.theme-light .form-group input,
+    body.theme-light .form-group textarea,
+    body.theme-light .form-group select { background: #f1f5f9; color: #0f172a; }
+    .theme-swatches { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .theme-swatch {
+      width: 100%; max-width: 140px; padding: 0.85rem; border-radius: 10px;
+      border: 2px solid transparent; cursor: pointer; text-align: center;
+      font-size: 0.82rem; font-weight: 600; transition: all 0.2s;
+    }
+    .theme-swatch:hover { transform: translateY(-2px); }
+    .theme-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.25); }
+    .theme-swatch .dot {
+      width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 0.45rem;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    /* Greeting popup */
+    .greeting-overlay {
+      position: fixed; inset: 0; z-index: 5000;
+      background: rgba(0,0,0,0.55);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s;
+    }
+    .greeting-overlay.show { opacity: 1; pointer-events: auto; }
+    .greeting-box {
+      background: linear-gradient(145deg, #1a2332, #243044);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      transform: scale(0.92); transition: transform 0.35s;
+    }
+    .greeting-overlay.show .greeting-box { transform: scale(1); }
+    .greeting-emoji { font-size: 2.5rem; margin-bottom: 0.6rem; }
+    .greeting-hello {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.35rem; font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .greeting-welcome {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    .greeting-welcome strong { color: var(--accent); }
+    .greeting-bar {
+      height: 3px; background: var(--border); border-radius: 2px;
+      margin-top: 1.25rem; overflow: hidden;
+    }
+    .greeting-bar-fill {
+      height: 100%; width: 100%;
+      background: var(--accent);
+      transform-origin: left;
+      animation: greetProgress 5s linear forwards;
+    }
+    @keyframes greetProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media print {
+      @page { size: A4; margin: 8mm 10mm; }
+      body { background: white !important; color: #111 !important; font-size: 9pt; line-height: 1.25 !important; }
+      .topbar, #admin-panel, .modal-overlay, .lightbox, .toast, .greeting-overlay, .robot-track, .bg-anim,
+      #btnPrint, #btnCard, #btnAdmin, #btnLogout, #btnViewCV { display: none !important; }
+      #public-cv { display: block !important; max-width: 100%; padding: 0; margin: 0; }
+      .cv-grid {
+        display: block !important;
+      }
+      .sidebar {
+        width: 100% !important;
+        float: none !important;
+        position: static !important;
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        border-radius: 4px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+      .main-content { width: 100% !important; }
+      .main-content section {
+        background: white !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+        border-radius: 3px;
+        padding: 6px 8px;
+        margin-bottom: 6px;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-before: auto;
+      }
+      /* Keep each category block together on same page */
+      .exp-item, .edu-item, .project-item, .ref-card, .skill-item {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .profile-pic { width: 95px; height: 95px; border-color: #333; box-shadow: none; }
+      .sidebar-name, .item-title, .main-content h2, .section-title { color: #111 !important; }
+      .sidebar-role, .item-date, .section-title, .main-content h2 { color: #1d4ed8 !important; }
+      .item-org, .item-desc, .contact-list li, .personal-list li, .ref-role, .ref-contact, .volunteer-list li, .certify { color: #444 !important; }
+      .skill-bar { background: #e5e7eb !important; }
+      .skill-bar .fill { background: #2563eb !important; }
+      .tag { background: #f3f4f6 !important; color: #111 !important; border-color: #d1d5db !important; }
+      .ref-card { background: #f9fafb !important; border-color: #e5e7eb !important; }
+      .project-gallery img { width: 70px; height: 55px; }
+
+      .main-content h2 { font-size: 10.5pt !important; margin-bottom: 4px !important; }
+      .item-title { font-size: 9.5pt !important; }
+      .item-org, .item-desc { font-size: 8.5pt !important; margin-top: 1px !important; }
+      .exp-item, .edu-item, .project-item {
+        margin-bottom: 5px !important; padding-bottom: 5px !important;
+      }
+      .sidebar-name { font-size: 12pt !important; }
+      .sidebar-role { font-size: 9pt !important; margin-bottom: 6px !important; }
+      .section-title { font-size: 8pt !important; margin-bottom: 4px !important; padding-bottom: 2px !important; }
+      .contact-list li, .personal-list li { font-size: 8pt !important; margin-bottom: 2px !important; }
+      .skill-item { margin-bottom: 3px !important; }
+      .skill-item .label { font-size: 8pt !important; margin-bottom: 1px !important; }
+      .skill-bar { height: 4px !important; }
+      .tag { font-size: 7.5pt !important; padding: 1px 5px !important; }
+      .ref-card { padding: 5px 7px !important; margin-bottom: 4px !important; }
+      .ref-name { font-size: 9pt !important; }
+      .ref-role, .ref-contact { font-size: 8pt !important; }
+      .volunteer-list li { font-size: 8.5pt !important; margin-bottom: 2px !important; }
+      .certify { font-size: 7.5pt !important; margin-top: 4px !important; padding-top: 4px !important; }
+      .profile-pic { width: 72px !important; height: 72px !important; margin-bottom: 6px !important; }
+      .project-gallery { gap: 3px !important; margin-top: 3px !important; }
+      .project-gallery img { width: 50px !important; height: 40px !important; }
+      footer { font-size: 7.5pt !important; padding: 6px !important; margin-top: 6px !important; }
+      footer { color: #666 !important; border-color: #ddd !important; page-break-inside: avoid; }
+      a { color: #1d4ed8 !important; text-decoration: none; }
+      .item-link::after { content: " (" attr(href) ")"; font-size: 0.75em; color: #666; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <!-- Animated IT background -->
+  <div class="bg-anim" id="bgAnim" aria-hidden="true"></div>
+
+  <!-- Greeting popup -->
+  <div class="greeting-overlay" id="greetingOverlay">
+    <div class="greeting-box">
+      <div class="greeting-emoji" id="greetingEmoji">👋</div>
+      <div class="greeting-hello" id="greetingHello">Hello!</div>
+      <div class="greeting-welcome" id="greetingWelcome">Welcome to the My Digital Profile!</div>
+      <div class="greeting-bar"><div class="greeting-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="topbar-brand">Digital Profile</div>
+    <div class="topbar-actions">
+      <button class="btn btn-outline btn-sm" id="btnPrint" onclick="printCV()" title="Print / Save as A4 PDF">📄 <span class="btn-text">PDF</span></button>
+      <button class="btn btn-outline btn-sm" id="btnCard" onclick="downloadVisitingCard()" title="Download Visiting Card (JPG)">🪪 <span class="btn-text">Card</span></button>
+      <button class="btn btn-outline btn-sm" id="btnViewCV" onclick="showPublicCV()" style="display:none;">👁 <span class="btn-text">View CV</span></button>
+      <button class="btn btn-primary btn-sm" id="btnAdmin" onclick="openLogin()">🔐 <span class="btn-text">Admin</span></button>
+      <button class="btn btn-outline btn-sm" id="btnLogout" onclick="logout()" style="display:none;">Logout</button>
+    </div>
+  </div>
+
+  <!-- PUBLIC CV -->
+  <div id="public-cv">
+    <div class="cv-grid">
+      <aside class="sidebar">
+        <img id="pub-photo" src="profile.png" alt="Profile" class="profile-pic"
+             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=CV&background=3b82f6&color=fff&size=200'">
+        <div class="sidebar-name" id="pub-name"></div>
+        <div class="sidebar-role" id="pub-role"></div>
+        <div id="sec-contact">
+          <div class="section-title">Contact</div>
+          <ul class="contact-list" id="pub-contact"></ul>
+        </div>
+        <div id="sec-personal">
+          <div class="section-title">Personal Details</div>
+          <ul class="personal-list" id="pub-personal"></ul>
+        </div>
+        <div id="sec-skills">
+          <div class="section-title">Skills Overview</div>
+          <div id="pub-skills"></div>
+        </div>
+      </aside>
+      <main class="main-content">
+        <section>
+          <h2>🎯 Objective</h2>
+          <p id="pub-objective" style="color: var(--text-muted); font-size: 0.93rem;"></p>
+        </section>
+        <section>
+          <h2>💼 Experience</h2>
+          <div id="pub-experience"></div>
+        </section>
+        <section>
+          <h2>🎓 Education</h2>
+          <div id="pub-education"></div>
+        </section>
+        <section>
+          <h2>🛠️ Related Skills</h2>
+          <div class="related-skills" id="pub-related-skills"></div>
+        </section>
+        <section>
+          <h2>📱 Research & Development</h2>
+          <div id="pub-projects"></div>
+        </section>
+        <section>
+          <h2>🌟 Volunteer Experience & Leadership</h2>
+          <ul class="volunteer-list" id="pub-volunteer"></ul>
+        </section>
+        <section>
+          <h2>👥 References</h2>
+          <div id="pub-references"></div>
+        </section>
+        <div class="certify" id="pub-certify"></div>
+      </main>
+    </div>
+    <footer>
+      © <span id="pub-year"></span> <span id="pub-footer-name">Digital Profile</span> 
+    </footer>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="admin-panel">
+    <div class="admin-header">
+      <h1>Admin Panel — Edit CV</h1>
+      <button class="btn btn-success btn-sm" onclick="saveAllData()">💾 Save All</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="personal" onclick="switchTab('personal')">Personal</button>
+      <button class="admin-tab" data-tab="photo" onclick="switchTab('photo')">Photo</button>
+      <button class="admin-tab" data-tab="objective" onclick="switchTab('objective')">Objective</button>
+      <button class="admin-tab" data-tab="experience" onclick="switchTab('experience')">Experience</button>
+      <button class="admin-tab" data-tab="education" onclick="switchTab('education')">Education</button>
+      <button class="admin-tab" data-tab="skills" onclick="switchTab('skills')">Skills</button>
+      <button class="admin-tab" data-tab="projects" onclick="switchTab('projects')">Projects</button>
+      <button class="admin-tab" data-tab="volunteer" onclick="switchTab('volunteer')">Volunteer</button>
+      <button class="admin-tab" data-tab="references" onclick="switchTab('references')">References</button>
+      <button class="admin-tab" data-tab="visibility" onclick="switchTab('visibility')">Visibility</button>
+      <button class="admin-tab" data-tab="vcard" onclick="switchTab('vcard')">Visiting Card</button>
+      <button class="admin-tab" data-tab="themes" onclick="switchTab('themes')">Themes</button>
+      <button class="admin-tab" data-tab="account" onclick="switchTab('account')">Account</button>
+    </div>
+
+    <div class="admin-section active" id="tab-personal">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Personal Information</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('personal')">🗑 Clear All</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Full Display Name</label><input type="text" id="edit-name"></div>
+        <div class="form-group"><label>Short Name / Role line</label><input type="text" id="edit-role"></div>
+      </div>
+      <div class="form-group"><label>Job Title / Position</label><input type="text" id="edit-jobtitle" placeholder="e.g. Job title"></div>
+      <div class="form-group"><label>Full Legal Name</label><input type="text" id="edit-fullname"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Date of Birth</label><input type="text" id="edit-dob"></div>
+        <div class="form-group"><label>Gender</label><input type="text" id="edit-gender"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Civil Status</label><input type="text" id="edit-civil"></div>
+        <div class="form-group"><label>Nationality</label><input type="text" id="edit-nationality"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Religion</label><input type="text" id="edit-religion"></div>
+        <div class="form-group"><label>NIC No</label><input type="text" id="edit-nic"></div>
+      </div>
+      <div class="form-group"><label>Address</label><textarea id="edit-address" rows="2"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="text" id="edit-phone"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="edit-email"></div>
+      </div>
+      <div class="form-group"><label>LinkedIn URL</label><input type="url" id="edit-linkedin"></div>
+      <div class="form-group"><label>Hometown / Location</label><input type="text" id="edit-location"></div>
+      <div class="form-group"><label>Certification text</label><textarea id="edit-certify" rows="3"></textarea></div>
+    </div>
+
+    <div class="admin-section" id="tab-photo">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Profile Photo</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('photo')">🗑 Clear Photo</button>
+      </div>
+      <div class="photo-upload-area">
+        <img id="admin-photo-preview" class="photo-preview" src="profile.png" alt="Preview"
+             onerror="this.src='https://ui-avatars.com/api/?name=YJ&background=3b82f6&color=fff&size=120'">
+        <div>
+          <div class="upload-btn-wrap">
+            <button class="btn btn-primary btn-sm">📷 Choose Photo</button>
+            <input type="file" id="photo-input" accept="image/*" onchange="handlePhotoUpload(event)">
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">JPG, PNG recommended. Max ~1.5 MB.</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:0.4rem;" onclick="removePhoto()">Remove photo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="tab-objective">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Career Objective</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('objective')">🗑 Clear Text</button>
+      </div>
+      <div class="form-group"><label>Objective text</label><textarea id="edit-objective" rows="6"></textarea></div>
+    </div>
+
+    <div class="admin-section" id="tab-experience">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Work Experience</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('experience')">🗑 Clear All</button>
+      </div>
+      <div id="list-experience"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('experience')">+ Add Experience</button>
+    </div>
+
+    <div class="admin-section" id="tab-education">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Education</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('education')">🗑 Clear All</button>
+      </div>
+      <div id="list-education"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('education')">+ Add Education</button>
+    </div>
+
+    <div class="admin-section" id="tab-skills">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Skills (with rating %)</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('skills')">🗑 Clear All</button>
+      </div>
+      <div id="list-skills"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('skill')">+ Add Skill</button>
+      <h3 style="margin-top:1.75rem;">Related Skills / Tags</h3>
+      <div class="form-group"><label>Comma-separated tags</label><textarea id="edit-related-skills" rows="4"></textarea></div>
+    </div>
+
+    <div class="admin-section" id="tab-projects">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+        <h3 style="margin:0;">Research & Projects</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('projects')">🗑 Clear All</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.8rem;">Add project link + image gallery for each project.</p>
+      <div id="list-projects"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('project')">+ Add Project</button>
+    </div>
+
+    <div class="admin-section" id="tab-volunteer">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Volunteer & Leadership</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('volunteer')">🗑 Clear All</button>
+      </div>
+      <div id="list-volunteer"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('volunteer')">+ Add Item</button>
+    </div>
+
+    <div class="admin-section" id="tab-references">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">References</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('references')">🗑 Clear All</button>
+      </div>
+      <div id="list-references"></div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.7rem;" onclick="openItemModal('reference')">+ Add Reference</button>
+    </div>
+
+    <div class="admin-section" id="tab-visibility">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+        <h3 style="margin:0;">Show / Hide Categories</h3>
+        <div style="display:flex;gap:0.4rem;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="setAllSections(true)">Show all</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="setAllSections(false)">Hide all</button>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Switched-off categories are hidden on the front page and in the PDF. Your data is kept. Click Save All to keep your choices.</p>
+      <div id="visibility-list"></div>
+    </div>
+
+    <div class="admin-section" id="tab-vcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Visiting Card Settings</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearCategory('vcard')">🗑 Clear Card Settings</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">These settings are used only for the Visiting Card JPG download.</p>
+      <div class="form-group">
+        <label>Show on card</label>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:0.35rem;">
+          <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text);font-size:0.9rem;cursor:pointer;">
+            <input type="checkbox" id="vcard-show-photo" checked> Profile photo
+          </label>
+          <label style="display:flex;align-items:center;gap:0.4rem;color:var(--text);font-size:0.9rem;cursor:pointer;">
+            <input type="checkbox" id="vcard-show-logo"> Organization logo
+          </label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Organization Logo</label>
+        <div class="photo-upload-area">
+          <img id="vcard-logo-preview" class="photo-preview" style="border-radius:8px;object-fit:contain;background:var(--bg);"
+               src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect fill='%23243044' width='90' height='90'/%3E%3Ctext x='45' y='50' text-anchor='middle' fill='%2394a3b8' font-size='12'%3ELogo%3C/text%3E%3C/svg%3E" alt="Logo">
+          <div>
+            <div class="upload-btn-wrap">
+              <button class="btn btn-primary btn-sm">📷 Upload Logo</button>
+              <input type="file" id="logo-input" accept="image/*" onchange="handleLogoUpload(event)">
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">PNG/JPG. Scaled to fit. Square recommended.</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:0.4rem;" onclick="removeLogo()">Remove logo</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Card display name (optional override)</label>
+          <input type="text" id="vcard-name" placeholder="Uses main name if empty">
+        </div>
+        <div class="form-group">
+          <label>Card job title / optional override</label>
+          <input type="text" id="vcard-jobtitle" placeholder="Uses Personal තනතුර if empty">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Organization / Company name on card</label>
+        <input type="text" id="vcard-org" placeholder="e.g. Organization name">
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:0.5rem;" onclick="downloadVisitingCard()">🪪 Generate & Download Card</button>
+    </div>
+
+    <div class="admin-section" id="tab-themes">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">App Themes (Admin only)</h3>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Themes apply only while you are in the Admin panel. The public CV front page always stays on the default look. PDF / print ignores themes. Select a theme and click Save All to keep it.</p>
+      <div class="theme-swatches" id="theme-swatches">
+        <div class="theme-swatch" data-theme="ocean" onclick="selectTheme('ocean')" style="background:#1a2332;color:#e8edf5;">
+          <div class="dot" style="background:#3b82f6;"></div>Ocean
+        </div>
+        <div class="theme-swatch" data-theme="forest" onclick="selectTheme('forest')" style="background:#15241c;color:#e6f2ea;">
+          <div class="dot" style="background:#22c55e;"></div>Forest
+        </div>
+        <div class="theme-swatch" data-theme="sunset" onclick="selectTheme('sunset')" style="background:#241a15;color:#f5ebe4;">
+          <div class="dot" style="background:#f59e0b;"></div>Sunset
+        </div>
+        <div class="theme-swatch" data-theme="purple" onclick="selectTheme('purple')" style="background:#1c1830;color:#efeaf8;">
+          <div class="dot" style="background:#a855f7;"></div>Purple
+        </div>
+        <div class="theme-swatch" data-theme="light" onclick="selectTheme('light')" style="background:#ffffff;color:#0f172a;border-color:#cbd5e1;">
+          <div class="dot" style="background:#2563eb;"></div>Light
+        </div>
+        <div class="theme-swatch" data-theme="cyber" onclick="selectTheme('cyber')" style="background:#111827;color:#e0f2fe;">
+          <div class="dot" style="background:linear-gradient(135deg,#06b6d4,#a855f7);"></div>Cyber
+        </div>
+        <div class="theme-swatch" data-theme="aurora" onclick="selectTheme('aurora')" style="background:#132033;color:#ecfdf5;">
+          <div class="dot" style="background:#34d399;"></div>Aurora
+        </div>
+        <div class="theme-swatch" data-theme="rose" onclick="selectTheme('rose')" style="background:#2a1520;color:#fdf2f8;">
+          <div class="dot" style="background:#ec4899;"></div>Rose
+        </div>
+        <div class="theme-swatch" data-theme="slate" onclick="selectTheme('slate')" style="background:#1e293b;color:#f1f5f9;">
+          <div class="dot" style="background:#38bdf8;"></div>Slate
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section" id="tab-account">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+        <h3 style="margin:0;">Admin Account</h3>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Change username, password, and recovery email. These are stored only in this browser (localStorage).</p>
+      <div class="form-group"><label>Recovery Email</label><input type="email" id="acc-email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Current Username</label><input type="text" id="acc-username" autocomplete="username"></div>
+      <div class="form-group"><label>Current Password (required to save changes)</label><input type="password" id="acc-current-pass" autocomplete="current-password"></div>
+      <div class="form-row">
+        <div class="form-group"><label>New Password (leave blank to keep)</label><input type="password" id="acc-new-pass" autocomplete="new-password"></div>
+        <div class="form-group"><label>Confirm New Password</label><input type="password" id="acc-confirm-pass" autocomplete="new-password"></div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="saveAccountSettings()">Save Account Changes</button>
+    </div>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal">
+      <h2>Admin Login</h2>
+      <p>Login to edit CV data, photo, projects & gallery.</p>
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="form-group"><label>Username</label><input type="text" id="username" required autocomplete="username"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="password" required autocomplete="current-password"></div>
+        <div class="error-msg" id="loginError">Invalid username or password</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeLogin()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </div>
+      </form>
+      <p style="margin-top:0.75rem; text-align:center;">
+        <a href="#" onclick="openForgot(); return false;" style="color:var(--accent); font-size:0.85rem; text-decoration:none;">Forgot password?</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- FORGOT / RESET PASSWORD -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal">
+      <h2 id="forgotTitle">Forgot Password</h2>
+      <p id="forgotDesc">Enter the recovery email linked to this admin account. A verification code will be shown (demo — no real email is sent).</p>
+      <div id="forgotStep1">
+        <div class="form-group"><label>Recovery Email</label><input type="email" id="forgot-email" placeholder="you@example.com"></div>
+        <div class="error-msg" id="forgotError">Email does not match</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeForgot()">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="verifyForgotEmail()">Verify Email</button>
+        </div>
+      </div>
+      <div id="forgotStep2" style="display:none;">
+        <div class="form-group"><label>Verification Code</label><input type="text" id="forgot-code" placeholder="6-digit code" maxlength="6"></div>
+        <div class="form-group"><label>New Username (optional)</label><input type="text" id="forgot-username" placeholder="Leave blank to keep current"></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="forgot-newpass" autocomplete="new-password"></div>
+        <div class="form-group"><label>Confirm New Password</label><input type="password" id="forgot-confirm" autocomplete="new-password"></div>
+        <div class="error-msg" id="forgotError2">Invalid code or passwords do not match</div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeForgot()">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="resetPassword()">Reset Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM MODAL -->
+  <div class="modal-overlay" id="itemModal">
+    <div class="modal wide">
+      <h2 id="itemModalTitle">Add Item</h2>
+      <div id="itemModalFields"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" onclick="closeItemModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveItem()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <!-- Small animated robot walking across the bottom of the webpage (hidden in PDF/print) -->
+  <div class="robot-track" aria-hidden="true">
+    <div class="walking-robot">
+      <div class="robot-arm left"></div><div class="robot-arm right"></div>
+      <div class="robot-body"></div>
+      <div class="robot-head"><span class="robot-eyes"></span><span class="robot-mouth"></span></div>
+      <div class="robot-leg left"></div><div class="robot-leg right"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_AUTH = {
+      username: "admin",
+      password: "admin123",
+      email: ""
+    };
+    let auth = null;
+    let pendingVerifyCode = null;
+
+    function loadAuth() {
+      const raw = localStorage.getItem("cv_auth");
+      if (raw) {
+        try { auth = JSON.parse(raw); } catch (e) { auth = null; }
+      }
+      if (!auth || !auth.username || !auth.password) {
+        auth = Object.assign({}, DEFAULT_AUTH);
+        saveAuth();
+      }
+      if (!auth.email) auth.email = "";
+    }
+    function saveAuth() {
+      localStorage.setItem("cv_auth", JSON.stringify(auth));
+    }
+
+    const defaultData = {
+      name: "",
+      role: "",
+      jobTitle: "",
+      fullname: "",
+      dob: "",
+      gender: "",
+      civil: "",
+      nationality: "",
+      religion: "",
+      nic: "",
+      address: "",
+      phone: "",
+      email: "",
+      linkedin: "",
+      location: "",
+      photo: "",
+      theme: "ocean",
+      logo: "",
+      vcard: { showPhoto: true, showLogo: false, name: "", jobTitle: "", org: "" },
+      objective: "",
+      certify: "",
+      experience: [],
+      education: [],
+      skills: [],
+      relatedSkills: "",
+      projects: [],
+      volunteer: [],
+      references: []
+    };
+
+    // ===== Category visibility (front page + PDF) =====
+    const SECTION_DEFS = [
+      { key: "photo",      icon: "🖼️", label: "Profile photo",              sel: ["#pub-photo"] },
+      { key: "contact",    icon: "📞", label: "Contact",                    sel: ["#sec-contact"] },
+      { key: "personal",   icon: "🪪", label: "Personal details",           sel: ["#sec-personal"] },
+      { key: "skills",     icon: "📊", label: "Skills overview (bars)",     sel: ["#sec-skills"] },
+      { key: "objective",  icon: "🎯", label: "Objective",                  idx: 0 },
+      { key: "experience", icon: "💼", label: "Experience",                 idx: 1 },
+      { key: "education",  icon: "🎓", label: "Education",                  idx: 2 },
+      { key: "related",    icon: "🛠️", label: "Related skills (tags)",      idx: 3 },
+      { key: "projects",   icon: "📱", label: "Research & Development",     idx: 4 },
+      { key: "volunteer",  icon: "🌟", label: "Volunteer & Leadership",     idx: 5 },
+      { key: "references", icon: "👥", label: "References",                 idx: 6 },
+      { key: "certify",    icon: "✍️", label: "Certification text",         sel: ["#pub-certify"] }
+    ];
+
+    function applyVisibility() {
+      if (!data || !data.visibility) return;
+      const secs = document.querySelectorAll(".main-content section");
+      SECTION_DEFS.forEach(d => {
+        const els = d.idx !== undefined ? [secs[d.idx]] : d.sel.map(s => document.querySelector(s));
+        els.forEach(el => { if (el) el.style.display = data.visibility[d.key] === false ? "none" : ""; });
+      });
+    }
+    function renderVisibilityList() {
+      const box = document.getElementById("visibility-list");
+      if (!box) return;
+      box.innerHTML = SECTION_DEFS.map(d =>
+        `<label class="vis-row"><span>${d.icon} ${d.label}</span><span class="switch"><input type="checkbox" ${data.visibility[d.key] !== false ? "checked" : ""} onchange="toggleSection('${d.key}', this.checked)"><span class="slider"></span></span></label>`
+      ).join("");
+    }
+    function toggleSection(key, on) {
+      data.visibility[key] = on;
+      applyVisibility();
+      showToast("Updated — click Save All to keep it");
+    }
+    function setAllSections(on) {
+      SECTION_DEFS.forEach(d => data.visibility[d.key] = on);
+      applyVisibility();
+      renderVisibilityList();
+      showToast("Updated — click Save All to keep it");
+    }
+
+    // ===== Floating computer / IT icons background =====
+    const BG_ICONS = [
+      '<rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/>',
+      '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+      '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+      '<rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/>',
+      '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+      '<path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18z"/>',
+      '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',
+      '<rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/>',
+      '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+      '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+      '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+    ];
+    function initBackground() {
+      const box = document.getElementById("bgAnim");
+      if (!box) return;
+      const count = window.innerWidth < 700 ? 16 : 26;
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const size = 32 + Math.random() * 46;
+        const left = Math.random() * 96;
+        const dur = 26 + Math.random() * 30;
+        const delay = -Math.random() * dur;
+        const dx = (Math.random() - 0.5) * 220;
+        const rot = (Math.random() - 0.5) * 120;
+        const op = 0.10 + Math.random() * 0.10;
+        const top = Math.random() * 90;
+        html += `<div class="bg-item" style="left:${left}%;width:${size}px;height:${size}px;--dur:${dur}s;--delay:${delay}s;--dx:${dx}px;--rot:${rot}deg;--op:${op};--top:${top}%"><svg viewBox="0 0 24 24">${BG_ICONS[i % BG_ICONS.length]}</svg></div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    let data = null;
+    let currentEditType = null;
+    let currentEditIndex = -1;
+    let tempProjectImages = [];
+
+    function loadData() {
+      const saved = localStorage.getItem("cv_data_v2");
+      if (saved) {
+        try { data = JSON.parse(saved); } catch (e) { data = JSON.parse(JSON.stringify(defaultData)); }
+      } else {
+        data = JSON.parse(JSON.stringify(defaultData));
+      }
+      // ensure projects have link + images
+      (data.projects || []).forEach(p => {
+        if (!p.link) p.link = "";
+        if (!p.images) p.images = [];
+      });
+      if (!data.jobTitle) data.jobTitle = "";
+      if (!data.theme) data.theme = "ocean";
+      if (!data.logo) data.logo = "";
+      if (!data.vcard) data.vcard = { showPhoto: true, showLogo: false, name: "", jobTitle: "", org: "" };
+      const vis = {};
+      SECTION_DEFS.forEach(d => vis[d.key] = true);
+      data.visibility = Object.assign(vis, data.visibility || {});
+      // Theme is applied only in Admin; public CV stays on default ocean look
+    }
+
+    function saveData() {
+      localStorage.setItem("cv_data_v2", JSON.stringify(data));
+      showToast("All changes saved!");
+    }
+
+    function getPhotoSrc() {
+      if (data.photo) return data.photo;
+      return "profile.png";
+    }
+
+    function renderPublicCV() {
+      const photoSrc = getPhotoSrc();
+      document.getElementById("pub-photo").src = photoSrc;
+      document.getElementById("pub-name").textContent = data.name;
+      const roleLine = data.jobTitle ? data.jobTitle : data.role;
+      document.getElementById("pub-role").textContent = roleLine || "";
+      // keep short name as secondary if job title is shown
+      if (data.jobTitle && data.role) {
+        document.getElementById("pub-role").textContent = data.jobTitle;
+      }
+      document.getElementById("pub-footer-name").textContent = data.name;
+      document.getElementById("pub-year").textContent = new Date().getFullYear();
+      document.getElementById("pub-objective").textContent = data.objective;
+      document.getElementById("pub-certify").innerHTML = (data.certify || "").replace(/\\n/g, "<br>").replace(/\n/g, "<br>");
+
+      let contactHtml = "";
+      if (data.address) contactHtml += `<li>📍 ${(data.address || "").replace(/\\n/g, "<br>").replace(/\n/g, "<br>")}</li>`;
+      if (data.phone) contactHtml += `<li>📱 <a href="tel:${(data.phone || "").replace(/\s/g,'')}">${data.phone}</a></li>`;
+      if (data.email) contactHtml += `<li>✉️ <a href="mailto:${data.email}">${data.email}</a></li>`;
+      if (data.linkedin) contactHtml += `<li>🔗 <a href="${data.linkedin}" target="_blank" rel="noopener">LinkedIn Profile</a></li>`;
+      document.getElementById("pub-contact").innerHTML = contactHtml;
+
+      let personalHtml = "";
+      if (data.fullname) personalHtml += `<li><strong>Full Name</strong> ${data.fullname}</li>`;
+      if (data.dob) personalHtml += `<li><strong>Date of Birth</strong> ${data.dob}</li>`;
+      if (data.gender) personalHtml += `<li><strong>Gender</strong> ${data.gender}</li>`;
+      if (data.civil) personalHtml += `<li><strong>Civil Status</strong> ${data.civil}</li>`;
+      if (data.nationality) personalHtml += `<li><strong>Nationality</strong> ${data.nationality}</li>`;
+      if (data.religion) personalHtml += `<li><strong>Religion</strong> ${data.religion}</li>`;
+      if (data.nic) personalHtml += `<li><strong>NIC No</strong> ${data.nic}</li>`;
+      document.getElementById("pub-personal").innerHTML = personalHtml;
+
+      let skillsHtml = "";
+      (data.skills || []).forEach(s => {
+        skillsHtml += `<div class="skill-item"><div class="label"><span>${esc(s.name)}</span><span>${s.level}%</span></div><div class="skill-bar"><div class="fill" style="width:${s.level}%"></div></div></div>`;
+      });
+      document.getElementById("pub-skills").innerHTML = skillsHtml;
+
+      let expHtml = "";
+      (data.experience || []).forEach(e => {
+        expHtml += `<div class="exp-item"><div class="item-header"><div><div class="item-title">${esc(e.title)}</div><div class="item-org">${esc(e.org)}</div></div>${e.date ? `<span class="item-date">${esc(e.date)}</span>` : ""}</div>${e.desc ? `<div class="item-desc">${esc(e.desc)}</div>` : ""}</div>`;
+      });
+      document.getElementById("pub-experience").innerHTML = expHtml || '<p style="color:var(--text-muted)">No experience added yet.</p>';
+
+      let eduHtml = "";
+      (data.education || []).forEach(e => {
+        eduHtml += `<div class="edu-item"><div class="item-header"><div><div class="item-title">${esc(e.title)}</div><div class="item-org">${esc(e.org)}</div></div>${e.date ? `<span class="item-date">${esc(e.date)}</span>` : ""}</div>${e.desc ? `<div class="item-desc">${esc(e.desc)}</div>` : ""}</div>`;
+      });
+      document.getElementById("pub-education").innerHTML = eduHtml || '<p style="color:var(--text-muted)">No education added yet.</p>';
+
+      const tags = (data.relatedSkills || "").split(",").map(t => t.trim()).filter(Boolean);
+      document.getElementById("pub-related-skills").innerHTML = tags.map(t => `<span class="tag">${esc(t)}</span>`).join("") || '<span style="color:var(--text-muted)">No tags yet.</span>';
+
+      // Projects with link + gallery
+      let projHtml = "";
+      (data.projects || []).forEach((p, pi) => {
+        let gallery = "";
+        if (p.images && p.images.length) {
+          gallery = `<div class="project-gallery">` + p.images.map((img, ii) =>
+            `<img src="${img}" alt="Project image" onclick="openLightbox('${img.replace(/'/g, "\\'")}')">`
+          ).join("") + `</div>`;
+        }
+        let linkHtml = p.link ? `<a class="item-link" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 View Project / Link</a>` : "";
+        projHtml += `<div class="project-item"><div class="item-title">${esc(p.title)}</div>${p.desc ? `<div class="item-desc">${esc(p.desc).replace(/\\n/g,"<br>").replace(/\n/g,"<br>")}</div>` : ""}${linkHtml}${gallery}</div>`;
+      });
+      document.getElementById("pub-projects").innerHTML = projHtml || '<p style="color:var(--text-muted)">No projects added yet.</p>';
+
+      document.getElementById("pub-volunteer").innerHTML = (data.volunteer || []).map(v => `<li>${esc(v)}</li>`).join("") || '<li style="color:var(--text-muted)">No items yet.</li>';
+
+      let refHtml = "";
+      (data.references || []).forEach(r => {
+        refHtml += `<div class="ref-card"><div class="ref-name">${esc(r.name)}</div><div class="ref-role">${esc(r.role)}</div>${r.contact ? `<div class="ref-contact">${esc(r.contact).replace(/\\n/g,"<br>").replace(/\n/g,"<br>")}</div>` : ""}</div>`;
+      });
+      document.getElementById("pub-references").innerHTML = refHtml || '<p style="color:var(--text-muted)">No references added yet.</p>';
+      applyVisibility();
+    }
+
+    function esc(s) {
+      if (!s) return "";
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function fillAdminForms() {
+      document.getElementById("edit-name").value = data.name || "";
+      document.getElementById("edit-role").value = data.role || "";
+      if (document.getElementById("edit-jobtitle")) document.getElementById("edit-jobtitle").value = data.jobTitle || "";
+      document.getElementById("edit-fullname").value = data.fullname || "";
+      document.getElementById("edit-dob").value = data.dob || "";
+      document.getElementById("edit-gender").value = data.gender || "";
+      document.getElementById("edit-civil").value = data.civil || "";
+      document.getElementById("edit-nationality").value = data.nationality || "";
+      document.getElementById("edit-religion").value = data.religion || "";
+      document.getElementById("edit-nic").value = data.nic || "";
+      document.getElementById("edit-address").value = (data.address || "").replace(/\\n/g, "\n");
+      document.getElementById("edit-phone").value = data.phone || "";
+      document.getElementById("edit-email").value = data.email || "";
+      document.getElementById("edit-linkedin").value = data.linkedin || "";
+      document.getElementById("edit-location").value = data.location || "";
+      document.getElementById("edit-certify").value = (data.certify || "").replace(/\\n/g, "\n");
+      document.getElementById("edit-objective").value = data.objective || "";
+      document.getElementById("edit-related-skills").value = data.relatedSkills || "";
+      document.getElementById("admin-photo-preview").src = getPhotoSrc();
+      // VCard form
+      const vc = data.vcard || {};
+      if (document.getElementById("vcard-show-photo")) document.getElementById("vcard-show-photo").checked = vc.showPhoto !== false;
+      if (document.getElementById("vcard-show-logo")) document.getElementById("vcard-show-logo").checked = !!vc.showLogo;
+      if (document.getElementById("vcard-name")) document.getElementById("vcard-name").value = vc.name || "";
+      if (document.getElementById("vcard-jobtitle")) document.getElementById("vcard-jobtitle").value = vc.jobTitle || "";
+      if (document.getElementById("vcard-org")) document.getElementById("vcard-org").value = vc.org || "";
+      if (document.getElementById("vcard-logo-preview") && data.logo) {
+        document.getElementById("vcard-logo-preview").src = data.logo;
+      }
+      highlightTheme(data.theme || "ocean");
+      renderVisibilityList();
+      renderList("experience");
+      renderList("education");
+      renderList("skills");
+      renderList("projects");
+      renderList("volunteer");
+      renderList("references");
+    }
+
+    function renderList(type) {
+      const container = document.getElementById("list-" + type);
+      if (!container) return;
+      let items = data[type] || (type === "skills" ? data.skills : type === "projects" ? data.projects : []);
+      if (type === "skills") items = data.skills || [];
+      if (type === "projects") items = data.projects || [];
+
+      if (!items || items.length === 0) {
+        container.innerHTML = '<div class="empty-state">No items yet. Click “Add” below.</div>';
+        return;
+      }
+      let html = "";
+      items.forEach((item, i) => {
+        let title = "", meta = "";
+        if (type === "experience" || type === "education") {
+          title = item.title || "(No title)";
+          meta = [item.org, item.date].filter(Boolean).join(" • ");
+        } else if (type === "skills") {
+          title = item.name || "(No name)";
+          meta = (item.level || 0) + "%";
+        } else if (type === "projects") {
+          title = item.title || "(No title)";
+          const imgCount = (item.images || []).length;
+          meta = (item.link ? "🔗 Link  " : "") + (imgCount ? `🖼 ${imgCount} image(s)` : "");
+        } else if (type === "volunteer") {
+          title = item;
+        } else if (type === "references") {
+          title = item.name || "(No name)";
+          meta = item.role || "";
+        }
+        html += `<div class="list-item"><div class="list-item-content"><div class="list-item-title">${esc(title)}</div>${meta ? `<div class="list-item-meta">${esc(meta)}</div>` : ""}</div><div class="list-item-actions"><button class="btn btn-outline btn-sm btn-icon" onclick="openItemModal('${type}', ${i})">✏️</button><button class="btn btn-danger btn-sm btn-icon" onclick="deleteItem('${type}', ${i})">🗑</button></div></div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
+      document.querySelector(`.admin-tab[data-tab="${tab}"]`).classList.add("active");
+      document.getElementById("tab-" + tab).classList.add("active");
+    }
+
+    // Photo upload
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1.8 * 1024 * 1024) {
+        showToast("Image too large. Please use under 1.5 MB.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        // compress a bit via canvas if large
+        const img = new Image();
+        img.onload = function() {
+          // 1:1 square crop from center, max 400px
+          const max = 400;
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          const out = Math.min(side, max);
+          const canvas = document.createElement("canvas");
+          canvas.width = out; canvas.height = out;
+          canvas.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, out, out);
+          data.photo = canvas.toDataURL("image/jpeg", 0.85);
+          document.getElementById("admin-photo-preview").src = data.photo;
+          showToast("Photo updated (1:1). Click Save All to keep it.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePhoto() {
+      data.photo = "";
+      document.getElementById("admin-photo-preview").src = "profile.png";
+      showToast("Photo removed. Click Save All.");
+    }
+
+    // Item modal
+    function openItemModal(type, index = -1) {
+      currentEditType = type;
+      currentEditIndex = index;
+      const isEdit = index >= 0;
+      let titleMap = { experience: "Experience", education: "Education", skills: "Skill", skill: "Skill", projects: "Project", project: "Project", volunteer: "Volunteer", references: "Reference", reference: "Reference" };
+      document.getElementById("itemModalTitle").textContent = (isEdit ? "Edit " : "Add ") + (titleMap[type] || type);
+
+      let item = {};
+      tempProjectImages = [];
+      if (isEdit) {
+        if (type === "volunteer") item = { text: data.volunteer[index] };
+        else if (type === "experience") item = data.experience[index];
+        else if (type === "education") item = data.education[index];
+        else if (type === "skills" || type === "skill") item = data.skills[index];
+        else if (type === "projects" || type === "project") {
+          item = data.projects[index];
+          tempProjectImages = (item.images || []).slice();
+        }
+        else if (type === "references" || type === "reference") item = data.references[index];
+      }
+
+      let fields = "";
+      if (type === "experience" || type === "education") {
+        fields = `
+          <div class="form-group"><label>Title / Position / Degree</label><input type="text" id="f-title" value="${esc(item.title || "")}"></div>
+          <div class="form-group"><label>Organization / Institution</label><input type="text" id="f-org" value="${esc(item.org || "")}"></div>
+          <div class="form-group"><label>Date / Period</label><input type="text" id="f-date" value="${esc(item.date || "")}" placeholder="e.g. Sep 2018 – Jul 2019"></div>
+          <div class="form-group"><label>Description</label><textarea id="f-desc" rows="3">${item.desc || ""}</textarea></div>`;
+      } else if (type === "skills" || type === "skill") {
+        fields = `
+          <div class="form-group"><label>Skill Name</label><input type="text" id="f-name" value="${esc(item.name || "")}"></div>
+          <div class="form-group"><label>Level (0–100)</label><input type="number" id="f-level" min="0" max="100" value="${item.level || 50}"></div>`;
+      } else if (type === "projects" || type === "project") {
+        fields = `
+          <div class="form-group"><label>Project Title</label><input type="text" id="f-title" value="${esc(item.title || "")}"></div>
+          <div class="form-group"><label>Description</label><textarea id="f-desc" rows="3">${(item.desc || "").replace(/\\n/g, "\n")}</textarea></div>
+          <div class="form-group"><label>Project Link (URL)</label><input type="url" id="f-link" value="${esc(item.link || "")}" placeholder="https://..."></div>
+          <div class="form-group">
+            <label>Project Images (gallery)</label>
+            <div class="upload-btn-wrap" style="display:inline-block;">
+              <button type="button" class="btn btn-outline btn-sm">📷 Add Images</button>
+              <input type="file" accept="image/*" multiple onchange="handleProjectImages(event)">
+            </div>
+            <div class="gallery-preview" id="project-gallery-preview"></div>
+          </div>`;
+      } else if (type === "volunteer") {
+        fields = `<div class="form-group"><label>Item text</label><input type="text" id="f-text" value="${esc(item.text || "")}"></div>`;
+      } else if (type === "references" || type === "reference") {
+        fields = `
+          <div class="form-group"><label>Name</label><input type="text" id="f-name" value="${esc(item.name || "")}"></div>
+          <div class="form-group"><label>Role / Company</label><input type="text" id="f-role" value="${esc(item.role || "")}"></div>
+          <div class="form-group"><label>Contact details</label><textarea id="f-contact" rows="3">${(item.contact || "").replace(/\\n/g, "\n")}</textarea></div>`;
+      }
+
+      document.getElementById("itemModalFields").innerHTML = fields;
+      if (type === "projects" || type === "project") renderTempGallery();
+      document.getElementById("itemModal").classList.add("active");
+    }
+
+    function handleProjectImages(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        if (file.size > 1.2 * 1024 * 1024) {
+          showToast("One image is too large (max ~1.2 MB)", true);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const max = 600;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w > h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+            tempProjectImages.push(canvas.toDataURL("image/jpeg", 0.8));
+            renderTempGallery();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = "";
+    }
+
+    function renderTempGallery() {
+      const el = document.getElementById("project-gallery-preview");
+      if (!el) return;
+      el.innerHTML = tempProjectImages.map((src, i) =>
+        `<div class="g-item"><img src="${src}" alt=""><button type="button" class="g-remove" onclick="removeTempImage(${i})">×</button></div>`
+      ).join("");
+    }
+
+    function removeTempImage(i) {
+      tempProjectImages.splice(i, 1);
+      renderTempGallery();
+    }
+
+    function closeItemModal() {
+      document.getElementById("itemModal").classList.remove("active");
+      currentEditType = null;
+      currentEditIndex = -1;
+      tempProjectImages = [];
+    }
+
+    function saveItem() {
+      const type = currentEditType;
+      const index = currentEditIndex;
+
+      if (type === "experience" || type === "education") {
+        const item = {
+          title: document.getElementById("f-title").value.trim(),
+          org: document.getElementById("f-org").value.trim(),
+          date: document.getElementById("f-date").value.trim(),
+          desc: document.getElementById("f-desc").value.trim()
+        };
+        if (!item.title) { showToast("Title is required", true); return; }
+        if (index >= 0) data[type][index] = item; else data[type].push(item);
+        renderList(type);
+      } else if (type === "skills" || type === "skill") {
+        const item = { name: document.getElementById("f-name").value.trim(), level: parseInt(document.getElementById("f-level").value) || 0 };
+        if (!item.name) { showToast("Skill name is required", true); return; }
+        if (index >= 0) data.skills[index] = item; else data.skills.push(item);
+        renderList("skills");
+      } else if (type === "projects" || type === "project") {
+        const item = {
+          title: document.getElementById("f-title").value.trim(),
+          desc: document.getElementById("f-desc").value.trim(),
+          link: document.getElementById("f-link").value.trim(),
+          images: tempProjectImages.slice()
+        };
+        if (!item.title) { showToast("Title is required", true); return; }
+        if (index >= 0) data.projects[index] = item; else data.projects.push(item);
+        renderList("projects");
+      } else if (type === "volunteer") {
+        const text = document.getElementById("f-text").value.trim();
+        if (!text) { showToast("Text is required", true); return; }
+        if (index >= 0) data.volunteer[index] = text; else data.volunteer.push(text);
+        renderList("volunteer");
+      } else if (type === "references" || type === "reference") {
+        const item = {
+          name: document.getElementById("f-name").value.trim(),
+          role: document.getElementById("f-role").value.trim(),
+          contact: document.getElementById("f-contact").value.trim()
+        };
+        if (!item.name) { showToast("Name is required", true); return; }
+        if (index >= 0) data.references[index] = item; else data.references.push(item);
+        renderList("references");
+      }
+      closeItemModal();
+      showToast("Item saved — click Save All to keep changes");
+    }
+
+    function clearCategory(cat) {
+      const labels = {
+        personal: "all personal information fields",
+        photo: "profile photo",
+        objective: "objective text",
+        experience: "all experience items",
+        education: "all education items",
+        skills: "all skills and related tags",
+        projects: "all projects (including images & links)",
+        volunteer: "all volunteer items",
+        references: "all references"
+      };
+      if (!confirm("Clear " + (labels[cat] || cat) + "? This cannot be undone until you reload without saving.")) return;
+
+      if (cat === "personal") {
+        ["edit-name","edit-role","edit-jobtitle","edit-fullname","edit-dob","edit-gender","edit-civil","edit-nationality","edit-religion","edit-nic","edit-address","edit-phone","edit-email","edit-linkedin","edit-location","edit-certify"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        data.name = ""; data.role = ""; data.jobTitle = ""; data.fullname = ""; data.dob = ""; data.gender = "";
+        data.civil = ""; data.nationality = ""; data.religion = ""; data.nic = "";
+        data.address = ""; data.phone = ""; data.email = ""; data.linkedin = "";
+        data.location = ""; data.certify = "";
+      } else if (cat === "photo") {
+        data.photo = "";
+        document.getElementById("admin-photo-preview").src = "profile.png";
+      } else if (cat === "objective") {
+        document.getElementById("edit-objective").value = "";
+        data.objective = "";
+      } else if (cat === "experience") {
+        data.experience = [];
+        renderList("experience");
+      } else if (cat === "education") {
+        data.education = [];
+        renderList("education");
+      } else if (cat === "skills") {
+        data.skills = [];
+        data.relatedSkills = "";
+        document.getElementById("edit-related-skills").value = "";
+        renderList("skills");
+      } else if (cat === "projects") {
+        data.projects = [];
+        renderList("projects");
+      } else if (cat === "volunteer") {
+        data.volunteer = [];
+        renderList("volunteer");
+      } else if (cat === "references") {
+        data.references = [];
+        renderList("references");
+      } else if (cat === "vcard") {
+        data.logo = "";
+        data.vcard = { showPhoto: true, showLogo: false, name: "", jobTitle: "", org: "" };
+        if (document.getElementById("vcard-show-photo")) document.getElementById("vcard-show-photo").checked = true;
+        if (document.getElementById("vcard-show-logo")) document.getElementById("vcard-show-logo").checked = false;
+        if (document.getElementById("vcard-name")) document.getElementById("vcard-name").value = "";
+        if (document.getElementById("vcard-jobtitle")) document.getElementById("vcard-jobtitle").value = "";
+        if (document.getElementById("vcard-org")) document.getElementById("vcard-org").value = "";
+        if (document.getElementById("vcard-logo-preview")) {
+          document.getElementById("vcard-logo-preview").src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect fill='%23243044' width='90' height='90'/%3E%3Ctext x='45' y='50' text-anchor='middle' fill='%2394a3b8' font-size='12'%3ELogo%3C/text%3E%3C/svg%3E";
+        }
+      }
+      showToast("Cleared. Click Save All to apply permanently.");
+    }
+
+    function deleteItem(type, index) {
+      if (!confirm("Delete this item?")) return;
+      if (type === "experience") data.experience.splice(index, 1);
+      else if (type === "education") data.education.splice(index, 1);
+      else if (type === "skills") data.skills.splice(index, 1);
+      else if (type === "projects") data.projects.splice(index, 1);
+      else if (type === "volunteer") data.volunteer.splice(index, 1);
+      else if (type === "references") data.references.splice(index, 1);
+      renderList(type);
+      showToast("Deleted — click Save All to keep changes");
+    }
+
+    function saveAllData() {
+      data.name = document.getElementById("edit-name").value.trim();
+      data.role = document.getElementById("edit-role").value.trim();
+      if (document.getElementById("edit-jobtitle")) data.jobTitle = document.getElementById("edit-jobtitle").value.trim();
+      data.fullname = document.getElementById("edit-fullname").value.trim();
+      data.dob = document.getElementById("edit-dob").value.trim();
+      data.gender = document.getElementById("edit-gender").value.trim();
+      data.civil = document.getElementById("edit-civil").value.trim();
+      data.nationality = document.getElementById("edit-nationality").value.trim();
+      data.religion = document.getElementById("edit-religion").value.trim();
+      data.nic = document.getElementById("edit-nic").value.trim();
+      data.address = document.getElementById("edit-address").value.trim();
+      data.phone = document.getElementById("edit-phone").value.trim();
+      data.email = document.getElementById("edit-email").value.trim();
+      data.linkedin = document.getElementById("edit-linkedin").value.trim();
+      data.location = document.getElementById("edit-location").value.trim();
+      data.certify = document.getElementById("edit-certify").value.trim();
+      data.objective = document.getElementById("edit-objective").value.trim();
+      data.relatedSkills = document.getElementById("edit-related-skills").value.trim();
+      // VCard
+      if (!data.vcard) data.vcard = {};
+      if (document.getElementById("vcard-show-photo")) data.vcard.showPhoto = document.getElementById("vcard-show-photo").checked;
+      if (document.getElementById("vcard-show-logo")) data.vcard.showLogo = document.getElementById("vcard-show-logo").checked;
+      if (document.getElementById("vcard-name")) data.vcard.name = document.getElementById("vcard-name").value.trim();
+      if (document.getElementById("vcard-jobtitle")) data.vcard.jobTitle = document.getElementById("vcard-jobtitle").value.trim();
+      if (document.getElementById("vcard-org")) data.vcard.org = document.getElementById("vcard-org").value.trim();
+      // Theme already set via selectTheme (admin only)
+      saveData();
+      renderPublicCV();
+      if (document.getElementById("admin-panel").classList.contains("visible")) {
+        applyTheme(data.theme || "ocean");
+      }
+    }
+
+    // Auth
+    function openLogin() {
+      document.getElementById("loginModal").classList.add("active");
+      document.getElementById("username").focus();
+    }
+    function closeLogin() {
+      document.getElementById("loginModal").classList.remove("active");
+      document.getElementById("loginError").style.display = "none";
+      document.getElementById("loginForm").reset();
+    }
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim().toLowerCase();
+      const pass = document.getElementById("password").value;
+      if (user === (auth.username || "").toLowerCase() && pass === auth.password) {
+        localStorage.setItem("cv_admin", "true");
+        closeLogin();
+        showAdmin();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+      return false;
+    }
+    function logout() {
+      localStorage.removeItem("cv_admin");
+      showPublicCV();
+    }
+    function showAdmin() {
+      document.getElementById("public-cv").style.display = "none";
+      document.getElementById("admin-panel").classList.add("visible");
+      document.getElementById("btnAdmin").style.display = "none";
+      document.getElementById("btnLogout").style.display = "inline-flex";
+      document.getElementById("btnViewCV").style.display = "inline-flex";
+      applyTheme(data.theme || "ocean");
+      fillAdminForms();
+      fillAccountForm();
+    }
+    function showPublicCV() {
+      document.getElementById("admin-panel").classList.remove("visible");
+      document.getElementById("public-cv").style.display = "block";
+      document.getElementById("btnAdmin").style.display = "inline-flex";
+      document.getElementById("btnLogout").style.display = "none";
+      document.getElementById("btnViewCV").style.display = "none";
+      // Public front page always uses default ocean look — themes only for admin
+      applyTheme("ocean");
+      renderPublicCV();
+      window.scrollTo(0, 0);
+    }
+
+    function fillAccountForm() {
+      if (document.getElementById("acc-email")) document.getElementById("acc-email").value = auth.email || "";
+      if (document.getElementById("acc-username")) document.getElementById("acc-username").value = auth.username || "";
+      if (document.getElementById("acc-current-pass")) document.getElementById("acc-current-pass").value = "";
+      if (document.getElementById("acc-new-pass")) document.getElementById("acc-new-pass").value = "";
+      if (document.getElementById("acc-confirm-pass")) document.getElementById("acc-confirm-pass").value = "";
+    }
+
+    function saveAccountSettings() {
+      const currentPass = document.getElementById("acc-current-pass").value;
+      if (currentPass !== auth.password) {
+        showToast("Current password is incorrect", true);
+        return;
+      }
+      const newEmail = document.getElementById("acc-email").value.trim();
+      const newUser = document.getElementById("acc-username").value.trim();
+      const newPass = document.getElementById("acc-new-pass").value;
+      const confirmPass = document.getElementById("acc-confirm-pass").value;
+      if (!newEmail || !newUser) {
+        showToast("Email and username are required", true);
+        return;
+      }
+      if (newPass) {
+        if (newPass.length < 6) {
+          showToast("New password must be at least 6 characters", true);
+          return;
+        }
+        if (newPass !== confirmPass) {
+          showToast("New passwords do not match", true);
+          return;
+        }
+        auth.password = newPass;
+      }
+      auth.email = newEmail;
+      auth.username = newUser;
+      saveAuth();
+      fillAccountForm();
+      showToast("Account updated successfully");
+    }
+
+    // Forgot password flow (client-side demo — code is shown because no real email can be sent)
+    function openForgot() {
+      closeLogin();
+      document.getElementById("forgotModal").classList.add("active");
+      document.getElementById("forgotStep1").style.display = "block";
+      document.getElementById("forgotStep2").style.display = "none";
+      document.getElementById("forgotError").style.display = "none";
+      document.getElementById("forgotError2").style.display = "none";
+      document.getElementById("forgot-email").value = "";
+      document.getElementById("forgotTitle").textContent = "Forgot Password";
+      document.getElementById("forgotDesc").textContent = "Enter the recovery email linked to this admin account. A verification code will be shown (demo — no real email is sent).";
+    }
+    function closeForgot() {
+      document.getElementById("forgotModal").classList.remove("active");
+      pendingVerifyCode = null;
+    }
+    function verifyForgotEmail() {
+      const email = document.getElementById("forgot-email").value.trim().toLowerCase();
+      if (!email || email !== (auth.email || "").toLowerCase()) {
+        document.getElementById("forgotError").style.display = "block";
+        return;
+      }
+      document.getElementById("forgotError").style.display = "none";
+      // Demo verification code (in a real app this would be emailed)
+      pendingVerifyCode = String(Math.floor(100000 + Math.random() * 900000));
+      showToast("Demo verification code: " + pendingVerifyCode + " (normally sent to your email)");
+      document.getElementById("forgotStep1").style.display = "none";
+      document.getElementById("forgotStep2").style.display = "block";
+      document.getElementById("forgotTitle").textContent = "Reset Password";
+      document.getElementById("forgotDesc").textContent = "Enter the verification code and set a new password. You can also change the username.";
+      document.getElementById("forgot-code").value = "";
+      document.getElementById("forgot-username").value = auth.username || "";
+      document.getElementById("forgot-newpass").value = "";
+      document.getElementById("forgot-confirm").value = "";
+    }
+    function resetPassword() {
+      const code = document.getElementById("forgot-code").value.trim();
+      const newUser = document.getElementById("forgot-username").value.trim();
+      const newPass = document.getElementById("forgot-newpass").value;
+      const confirm = document.getElementById("forgot-confirm").value;
+      if (code !== pendingVerifyCode) {
+        document.getElementById("forgotError2").style.display = "block";
+        document.getElementById("forgotError2").textContent = "Invalid verification code";
+        return;
+      }
+      if (!newPass || newPass.length < 6) {
+        document.getElementById("forgotError2").style.display = "block";
+        document.getElementById("forgotError2").textContent = "Password must be at least 6 characters";
+        return;
+      }
+      if (newPass !== confirm) {
+        document.getElementById("forgotError2").style.display = "block";
+        document.getElementById("forgotError2").textContent = "Passwords do not match";
+        return;
+      }
+      if (newUser) auth.username = newUser;
+      auth.password = newPass;
+      saveAuth();
+      pendingVerifyCode = null;
+      closeForgot();
+      showToast("Password (and username if changed) updated. You can log in now.");
+      openLogin();
+    }
+
+    function printCV() {
+      // Ensure public CV is visible for print
+      const wasAdmin = document.getElementById("admin-panel").classList.contains("visible");
+      if (wasAdmin) {
+        document.getElementById("admin-panel").classList.remove("visible");
+        document.getElementById("public-cv").style.display = "block";
+      }
+      renderPublicCV();
+      setTimeout(() => {
+        window.print();
+        if (wasAdmin) {
+          document.getElementById("public-cv").style.display = "none";
+          document.getElementById("admin-panel").classList.add("visible");
+        }
+      }, 200);
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("active");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+
+    // ===== Time-based greeting (5 seconds) =====
+    function showGreeting() {
+      const hour = new Date().getHours();
+      let hello, emoji;
+      if (hour >= 5 && hour < 12) { hello = "Good Morning!"; emoji = "🌅"; }
+      else if (hour >= 12 && hour < 17) { hello = "Good Afternoon!"; emoji = "☀️"; }
+      else if (hour >= 17 && hour < 21) { hello = "Good Evening!"; emoji = "🌆"; }
+      else { hello = "Hello!"; emoji = "🌙"; }
+
+      const name = (data && data.name) ? data.name : "";
+      document.getElementById("greetingEmoji").textContent = emoji;
+      document.getElementById("greetingHello").textContent = hello;
+      document.getElementById("greetingWelcome").innerHTML =
+        name ? ("Welcome to <strong>" + name.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])) + "</strong>'s Digital Profile!") : "Welcome to the My Digital Profile!";
+
+      const overlay = document.getElementById("greetingOverlay");
+      overlay.classList.add("show");
+      setTimeout(() => {
+        overlay.classList.remove("show");
+      }, 5000);
+      // click to dismiss early
+      overlay.onclick = () => overlay.classList.remove("show");
+    }
+
+    // ===== Visiting Card JPG download =====
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) { showToast("Logo too large (max ~1.5 MB)", true); return; }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const max = 400;
+          const side = Math.min(img.width, img.height, max);
+          // fit contain into square canvas
+          let w = img.width, h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          data.logo = canvas.toDataURL("image/png");
+          document.getElementById("vcard-logo-preview").src = data.logo;
+          showToast("Logo updated. Click Save All.");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      data.logo = "";
+      const prev = document.getElementById("vcard-logo-preview");
+      if (prev) prev.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect fill='%23243044' width='90' height='90'/%3E%3Ctext x='45' y='50' text-anchor='middle' fill='%2394a3b8' font-size='12'%3ELogo%3C/text%3E%3C/svg%3E";
+      showToast("Logo removed. Click Save All.");
+    }
+
+    function selectTheme(theme) {
+      data.theme = theme;
+      applyTheme(theme);
+      highlightTheme(theme);
+      showToast("Theme selected — click Save All to keep it");
+    }
+
+    function applyTheme(theme) {
+      document.body.className = document.body.className
+        .split(/\s+/).filter(c => !c.startsWith("theme-")).join(" ");
+      document.body.classList.add("theme-" + (theme || "ocean"));
+    }
+
+    function highlightTheme(theme) {
+      document.querySelectorAll(".theme-swatch").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("data-theme") === theme);
+      });
+    }
+
+    function downloadVisitingCard() {
+      const W = 1050, H = 600;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const themeColors = {
+        ocean:  { bg0: "#0f172a", bg1: "#1e3a5f", accent: "#3b82f6" },
+        forest: { bg0: "#0c1410", bg1: "#14532d", accent: "#22c55e" },
+        sunset: { bg0: "#1c1008", bg1: "#7c2d12", accent: "#f59e0b" },
+        purple: { bg0: "#100e18", bg1: "#4c1d95", accent: "#a855f7" },
+        light:  { bg0: "#f8fafc", bg1: "#e2e8f0", accent: "#2563eb" },
+        cyber:  { bg0: "#0a0e17", bg1: "#111827", accent: "#06b6d4" },
+        aurora: { bg0: "#0b1120", bg1: "#1e3a5f", accent: "#34d399" },
+        rose:   { bg0: "#1a0f14", bg1: "#3d1f2e", accent: "#ec4899" },
+        slate:  { bg0: "#0f172a", bg1: "#1e293b", accent: "#38bdf8" }
+      };
+      const tc = themeColors[data.theme || "ocean"] || themeColors.ocean;
+      const isLight = (data.theme === "light");
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, tc.bg0);
+      grad.addColorStop(1, tc.bg1);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = tc.accent;
+      ctx.fillRect(0, 0, 14, H);
+
+      ctx.beginPath();
+      ctx.arc(W - 80, 80, 120, 0, Math.PI * 2);
+      ctx.fillStyle = isLight ? "rgba(37,99,235,0.08)" : "rgba(255,255,255,0.06)";
+      ctx.fill();
+
+      const vc = data.vcard || {};
+      const name = (vc.name || data.name || "Your Name");
+      const jobTitle = (vc.jobTitle || data.jobTitle || data.role || "");
+      const org = vc.org || "";
+      const phone = data.phone || "";
+      const email = data.email || "";
+      const location = data.location || "";
+      const linkedin = data.linkedin || "";
+      const showPhoto = vc.showPhoto !== false;
+      const showLogo = !!vc.showLogo && !!data.logo;
+
+      const textMain = isLight ? "#0f172a" : "#ffffff";
+      const textMuted = isLight ? "#475569" : "#cbd5e1";
+      const textAccent = tc.accent;
+
+      function finishDownload() {
+        canvas.toBlob(function(blob) {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = (name.replace(/\s+/g, "_") || "visiting_card") + "_card.jpg";
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast("Visiting card downloaded!");
+        }, "image/jpeg", 0.92);
+      }
+
+      function drawTextAndContacts() {
+        ctx.textAlign = "left";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = textMain;
+        ctx.font = "bold 40px Inter, Arial, sans-serif";
+        ctx.fillText(name, 48, 110);
+
+        // Job title (තනතුර) under name
+        ctx.fillStyle = textAccent;
+        ctx.font = "600 24px Inter, Arial, sans-serif";
+        const jt = jobTitle.length > 48 ? jobTitle.substring(0, 48) + "…" : jobTitle;
+        ctx.fillText(jt, 48, 155);
+
+        if (org) {
+          ctx.fillStyle = textMuted;
+          ctx.font = "500 20px Inter, Arial, sans-serif";
+          ctx.fillText(org, 48, 190);
+        }
+
+        ctx.strokeStyle = isLight ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.2)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(48, org ? 215 : 185);
+        ctx.lineTo(500, org ? 215 : 185);
+        ctx.stroke();
+
+        ctx.fillStyle = textMuted;
+        ctx.font = "20px Inter, Arial, sans-serif";
+        let y = org ? 265 : 240;
+        if (phone) { ctx.fillText("📱  " + phone, 48, y); y += 40; }
+        if (email) { ctx.fillText("✉️  " + email, 48, y); y += 40; }
+        if (location) { ctx.fillText("📍  " + location, 48, y); y += 40; }
+        if (linkedin) {
+          const short = linkedin.replace(/^https?:\/\/(www\.)?/, "");
+          ctx.fillText("🔗  " + (short.length > 42 ? short.substring(0, 42) + "…" : short), 48, y);
+        }
+        // NO "Curriculum Vitae" text
+        finishDownload();
+      }
+
+      // Draw photo and/or logo on the right (larger photo)
+      const photoSize = 220;
+      const cx = W - 160;
+      const cy = H / 2 - (showLogo ? 30 : 0);
+
+      function drawLogoThenText() {
+        if (showLogo && data.logo) {
+          const logoImg = new Image();
+          logoImg.onload = function() {
+            const lw = 110, lh = 110;
+            const lx = W - 160 - lw / 2;
+            const ly = H - 140;
+            // white-ish plate behind logo
+            ctx.fillStyle = isLight ? "rgba(0,0,0,0.04)" : "rgba(255,255,255,0.1)";
+            roundRect(ctx, lx - 8, ly - 8, lw + 16, lh + 16, 10);
+            ctx.fill();
+            // contain fit
+            const scale = Math.min(lw / logoImg.width, lh / logoImg.height);
+            const dw = logoImg.width * scale, dh = logoImg.height * scale;
+            ctx.drawImage(logoImg, lx + (lw - dw) / 2, ly + (lh - dh) / 2, dw, dh);
+            drawTextAndContacts();
+          };
+          logoImg.onerror = drawTextAndContacts;
+          logoImg.src = data.logo;
+        } else {
+          drawTextAndContacts();
+        }
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      if (showPhoto) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function() {
+          // 1:1 crop center
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, photoSize / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(img, sx, sy, side, side, cx - photoSize / 2, cy - photoSize / 2, photoSize, photoSize);
+          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(cx, cy, photoSize / 2 + 5, 0, Math.PI * 2);
+          ctx.strokeStyle = tc.accent;
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          drawLogoThenText();
+        };
+        img.onerror = function() {
+          ctx.beginPath();
+          ctx.arc(cx, cy, photoSize / 2, 0, Math.PI * 2);
+          ctx.fillStyle = tc.accent;
+          ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 64px Inter, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const initials = name.split(" ").map(w => w[0] || "").join("").substring(0, 2).toUpperCase();
+          ctx.fillText(initials || "CV", cx, cy);
+          drawLogoThenText();
+        };
+        img.src = getPhotoSrc();
+      } else {
+        drawLogoThenText();
+      }
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show" + (isError ? " error" : "");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    document.getElementById("loginModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeLogin(); });
+    document.getElementById("forgotModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeForgot(); });
+    document.getElementById("itemModal").addEventListener("click", e => { if (e.target === e.currentTarget) closeItemModal(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeLogin(); closeForgot(); closeItemModal(); closeLightbox(); }
+    });
+
+    // Init
+    loadAuth();
+    loadData();
+    applyTheme("ocean"); // public always starts on default
+    initBackground();
+    renderPublicCV();
+    (function () {
+      const tabs = document.querySelector(".admin-tabs");
+      if (tabs) tabs.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { tabs.scrollLeft += e.deltaY; e.preventDefault(); }
+      }, { passive: false });
+    })();
+    if (localStorage.getItem("cv_admin") === "true") showAdmin();
+    // Show greeting once per session
+    if (!sessionStorage.getItem("cv_greeted")) {
+      sessionStorage.setItem("cv_greeted", "1");
+      setTimeout(showGreeting, 400);
+    }
+  </script>
+</body>
+</html>
